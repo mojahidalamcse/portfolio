@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashik Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Lucide icons for services section -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary-color: #0d1117;
+            --accent-color: #00ffff; /* Bright Cyan */
+            --text-color: #ffffff;
+            --secondary-text: #a0a8b3;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        /* Custom glow effect for the profile image and titles */
+        .neon-glow-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .neon-glow-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 
+                0 0 10px 5px rgba(0, 255, 255, 0.2),
+                0 0 20px 10px rgba(0, 255, 255, 0.15),
+                inset 0 0 5px 2px rgba(0, 255, 255, 0.3);
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 10px 5px rgba(0, 255, 255, 0.2), 0 0 20px 10px rgba(0, 255, 255, 0.15);
+            }
+            100% {
+                box-shadow: 0 0 15px 8px rgba(0, 255, 255, 0.3), 0 0 30px 15px rgba(0, 255, 255, 0.25);
+            }
+        }
+
+        .section-title {
+            color: var(--accent-color);
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* Style for the service cards */
+        .service-card {
+            background-color: rgba(30, 41, 59, 0.5); /* dark slate-800 */
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease-in-out;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        /* Skills progress bars */
+        .progress-bar-fill {
+            background-color: var(--accent-color);
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Modal specific styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: var(--primary-color);
+            margin: 5% auto;
+            padding: 30px;
+            border: 2px solid var(--accent-color);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 0 20px var(--accent-color);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .close-btn {
+            color: var(--accent-color);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header/Navigation -->
+    <header class="sticky top-0 z-50 bg-primary-color/95 backdrop-blur-sm shadow-lg shadow-black/30">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-center space-x-6">
+            <a href="#home" class="nav-link text-white hover:text-accent-color transition duration-300 font-medium">Home</a>
+            <a href="#about" class="nav-link text-white hover:text-accent-color transition duration-300 font-medium">About</a>
+            <a href="#services" class="nav-link text-white hover:text-accent-color transition duration-300 font-medium">Services</a>
+            <a href="#skills" class="nav-link text-white hover:text-accent-color transition duration-300 font-medium">Skills</a>
+            <a href="#projects" class="nav-link text-white hover:text-accent-color transition duration-300 font-medium">Projects</a>
+            <a href="#contact" class="nav-link text-white hover:text-accent-color transition duration-300 font-medium">Contact</a>
+        </nav>
+    </header>
+
+    <main class="pt-16">
+        <!-- 1. Home Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center p-8 lg:p-16">
+            <div class="container mx-auto flex flex-col lg:flex-row items-center justify-between space-y-10 lg:space-y-0 lg:space-x-12">
+                
+                <!-- Left Content -->
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h2 class="text-xl font-light text-secondary-text mb-2">Hello, It's Me</h2>
+                    <h1 class="text-6xl font-extrabold mb-4">Rashik</h1>
+                    <h3 class="text-3xl font-semibold text-accent-color">
+                        And I'm a <span class="text-white">Web Developer</span>
+                    </h3>
+                    <p class="text-secondary-text mt-4 max-w-lg mx-auto lg:mx-0">
+                        Passionate about creating beautiful, functional, and user-friendly web experiences. 
+                        My expertise includes UI/UX design, web development, and mobile app design.
+                    </p>
+                    <div class="mt-8 flex justify-center lg:justify-start space-x-4">
+                        <button class="px-6 py-3 bg-accent-color text-primary-color font-bold rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                            Hire Me
+                        </button>
+                        <button class="px-6 py-3 border border-accent-color text-accent-color font-bold rounded-lg hover:bg-accent-color hover:text-primary-color transition duration-300">
+                            Download CV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Image (Neon Effect) - YOUR PROFILE PICTURE -->
+                <div class="lg:w-1/2 flex justify-center relative">
+                    <div class="neon-glow-container w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                        <!-- Neon Ring Effect -->
+                        <div class="neon-glow-ring"></div>
+                        <!-- Your Profile Picture -->
+                        <img 
+                            src="images/profile-picture.jpg" 
+                            alt="Rashik Profile" 
+                            class="w-full h-full object-cover rounded-full z-10 relative border-4 border-primary-color"
+                            onerror="this.src='https://placehold.co/400x400/00ffff/0d1117?text=Rashik+Profile'"
+                        />
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="py-16 p-8 lg:p-16 bg-gray-900/50">
+            <div class="container mx-auto flex flex-col lg:flex-row items-center justify-between space-y-10 lg:space-y-0 lg:space-x-12">
+                
+                <!-- Left Image (Neon Effect) - YOUR ABOUT PICTURE -->
+                <div class="lg:w-1/2 flex justify-center relative order-2 lg:order-1">
+                    <div class="neon-glow-container w-64 h-64 sm:w-80 sm:h-80">
+                        <div class="neon-glow-ring opacity-75"></div>
+                        <img 
+                            src="images/profile-picture.jpg" 
+                            alt="About Rashik" 
+                            class="w-full h-full object-cover rounded-full z-10 relative border-4 border-primary-color"
+                            onerror="this.src='https://placehold.co/400x400/00ffff/0d1117?text=About+Rashik'"
+                        />
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="lg:w-1/2 text-center lg:text-left order-1 lg:order-2">
+                    <h2 class="text-xl font-light text-accent-color mb-1">About Me</h2>
+                    <h1 class="text-4xl font-extrabold mb-4">Web Developer & Designer</h1>
+                    <p class="text-secondary-text mt-4 text-justify">
+                        I am a passionate web developer with expertise in modern web technologies. 
+                        I specialize in creating responsive, user-friendly websites and applications 
+                        that provide exceptional user experiences.
+                        <br><br>
+                        I believe in delivering solutions that are not just functional, but also 
+                        aesthetically pleasing and highly performant. I am always eager to learn 
+                        new technologies and apply them to solve complex problems effectively.
+                    </p>
+                    <button class="mt-8 px-6 py-3 bg-accent-color text-primary-color font-bold rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                        Read More About Me
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Services Section -->
+        <section id="services" class="py-16 p-8 lg:p-16">
+            <div class="container mx-auto text-center">
+                <h2 class="section-title">My Services</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Service Card 1: UI/UX Design -->
+                    <div class="service-card p-6 rounded-xl">
+                        <i data-lucide="layout-grid" class="w-10 h-10 mx-auto mb-4 text-accent-color"></i>
+                        <h3 class="text-2xl font-semibold mb-2">UI/UX Design</h3>
+                        <p class="text-secondary-text mb-4">
+                            Designing intuitive and beautiful interfaces that focus on the best user experience.
+                            Creating wireframes, prototypes, and user flows.
+                        </p>
+                        <button class="text-accent-color hover:underline font-medium">Read More</button>
+                    </div>
+
+                    <!-- Service Card 2: Web Development -->
+                    <div class="service-card p-6 rounded-xl">
+                        <i data-lucide="globe" class="w-10 h-10 mx-auto mb-4 text-accent-color"></i>
+                        <h3 class="text-2xl font-semibold mb-2">Web Development</h3>
+                        <p class="text-secondary-text mb-4">
+                            Building fully responsive, high-performance websites using modern HTML, CSS, 
+                            JavaScript and popular frameworks.
+                        </p>
+                        <button class="text-accent-color hover:underline font-medium">Read More</button>
+                    </div>
+
+                    <!-- Service Card 3: App Development -->
+                    <div class="service-card p-6 rounded-xl">
+                        <i data-lucide="smartphone" class="w-10 h-10 mx-auto mb-4 text-accent-color"></i>
+                        <h3 class="text-2xl font-semibold mb-2">App Development</h3>
+                        <p class="text-secondary-text mb-4">
+                            Creating cross-platform mobile applications with native feel and 
+                            robust functionality using modern technologies.
+                        </p>
+                        <button class="text-accent-color hover:underline font-medium">Read More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. Skills Section -->
+        <section id="skills" class="py-16 p-8 lg:p-16 bg-gray-900/50">
+            <div class="container mx-auto text-center">
+                <h2 class="section-title">My Skills</h2>
+
+                <div class="flex flex-col lg:flex-row justify-center space-y-10 lg:space-y-0 lg:space-x-16 text-left">
+                    
+                    <!-- Technical Skills -->
+                    <div class="w-full lg:w-1/2">
+                        <h3 class="text-3xl font-bold mb-6 text-accent-color">Technical Skills</h3>
+                        
+                        <!-- Skill 1: HTML/CSS (95%) -->
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-lg font-medium">HTML & CSS</span>
+                                <span class="text-lg font-medium">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="progress-bar-fill h-2.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 2: JavaScript (85%) -->
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-lg font-medium">JavaScript</span>
+                                <span class="text-lg font-medium">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="progress-bar-fill h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 3: React (80%) -->
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-lg font-medium">React</span>
+                                <span class="text-lg font-medium">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="progress-bar-fill h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 4: Python (75%) -->
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-lg font-medium">Python</span>
+                                <span class="text-lg font-medium">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="progress-bar-fill h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 5: PHP (70%) -->
+                        <div class="mb-6">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-lg font-medium">PHP</span>
+                                <span class="text-lg font-medium">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="progress-bar-fill h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Skills -->
+                    <div class="w-full lg:w-1/2">
+                        <h3 class="text-3xl font-bold mb-6 text-accent-color">Professional Skills</h3>
+                        <ul class="text-lg space-y-4">
+                            <li class="flex items-start text-secondary-text">
+                                <span class="text-accent-color mr-2 text-2xl">•</span> Problem Solving & Debugging
+                            </li>
+                            <li class="flex items-start text-secondary-text">
+                                <span class="text-accent-color mr-2 text-2xl">•</span> Excellent Communication
+                            </li>
+                            <li class="flex items-start text-secondary-text">
+                                <span class="text-accent-color mr-2 text-2xl">•</span> Teamwork & Collaboration
+                            </li>
+                            <li class="flex items-start text-secondary-text">
+                                <span class="text-accent-color mr-2 text-2xl">•</span> Time Management & Organization
+                            </li>
+                            <li class="flex items-start text-secondary-text">
+                                <span class="text-accent-color mr-2 text-2xl">•</span> Creativity & Design Thinking
+                            </li>
+                            <li class="flex items-start text-secondary-text">
+                                <span class="text-accent-color mr-2 text-2xl">•</span> Project Management
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Projects Section -->
+        <section id="projects" class="py-16 p-8 lg:p-16">
+            <div class="container mx-auto text-center">
+                <h2 class="section-title">My Projects</h2>
+                
+                <p class="text-secondary-text text-xl mb-12">
+                    A showcase of my recent work. Click on project images to generate AI visuals or brainstorm better descriptions.
+                </p>
+                
+                <!-- Project Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 1 - My Campus -->
+                    <div class="bg-gray-800/50 rounded-xl p-4 shadow-lg border border-gray-700 hover:shadow-xl transition duration-300 project-card">
+                        <img 
+                            src="images/project1.jpg" 
+                            alt="My Campus Project" 
+                            class="rounded-lg mb-4 w-full h-48 object-cover cursor-pointer project-image" 
+                            data-project-description="A comprehensive campus management system for universities with student portal, faculty dashboard, and admin panel"
+                            onerror="this.src='https://placehold.co/500x300/171f29/a0a8b3?text=My+Campus+Project'"
+                        />
+                        <h3 class="text-xl font-semibold text-accent-color mb-2">My Campus</h3>
+                        <p class="text-secondary-text project-description">
+                            A comprehensive university management system with student portals, faculty dashboards, 
+                            and administrative features for efficient campus operations.
+                        </p>
+                         <button class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300 brainstorm-btn">
+                             ✨ Brainstorm Description
+                         </button>
+                         <div class="gemini-response text-secondary-text mt-2 text-sm text-left"></div>
+                    </div>
+                    
+                    <!-- Project 2 - Lost and Found -->
+                    <div class="bg-gray-800/50 rounded-xl p-4 shadow-lg border border-gray-700 hover:shadow-xl transition duration-300 project-card">
+                        <img 
+                            src="images/project2.jpg" 
+                            alt="Lost and Found Project" 
+                            class="rounded-lg mb-4 w-full h-48 object-cover cursor-pointer project-image" 
+                            data-project-description="A campus lost and found application with image recognition and notification system"
+                            onerror="this.src='https://placehold.co/500x300/171f29/a0a8b3?text=Lost+and+Found+App'"
+                        />
+                        <h3 class="text-xl font-semibold text-accent-color mb-2">Lost and Found</h3>
+                        <p class="text-secondary-text project-description">
+                            A digital platform for reporting and finding lost items on campus with image upload, 
+                            categorization, and real-time notifications.
+                        </p>
+                         <button class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300 brainstorm-btn">
+                             ✨ Brainstorm Description
+                         </button>
+                         <div class="gemini-response text-secondary-text mt-2 text-sm text-left"></div>
+                    </div>
+                    
+                    <!-- Project 3 - Sky Now -->
+                    <div class="bg-gray-800/50 rounded-xl p-4 shadow-lg border border-gray-700 hover:shadow-xl transition duration-300 project-card">
+                        <img 
+                            src="images/project3.jpg" 
+                            alt="Sky Now Project" 
+                            class="rounded-lg mb-4 w-full h-48 object-cover cursor-pointer project-image" 
+                            data-project-description="A weather application with real-time data, forecasts, and beautiful UI design"
+                            onerror="this.src='https://placehold.co/500x300/171f29/a0a8b3?text=Sky+Now+Weather+App'"
+                        />
+                        <h3 class="text-xl font-semibold text-accent-color mb-2">Sky Now</h3>
+                        <p class="text-secondary-text project-description">
+                            A modern weather application providing real-time weather updates, detailed forecasts, 
+                            and beautiful visualizations with location-based services.
+                        </p>
+                         <button class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300 brainstorm-btn">
+                             ✨ Brainstorm Description
+                         </button>
+                         <div class="gemini-response text-secondary-text mt-2 text-sm text-left"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact Section -->
+        <section id="contact" class="py-16 p-8 lg:p-16 bg-gray-900/50">
+            <div class="container mx-auto text-center max-w-3xl">
+                <h2 class="text-2xl font-light text-accent-color mb-2">Let's Work Together</h2>
+                <h1 class="text-4xl font-extrabold mb-8">Contact Me</h1>
+
+                <form action="#" method="POST" class="bg-gray-800/50 p-8 rounded-xl shadow-2xl border border-accent-color/30">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Name Field -->
+                        <div>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                placeholder="Your Name" 
+                                class="w-full p-4 rounded-lg bg-primary-color border border-gray-700 focus:ring-accent-color focus:border-accent-color text-white placeholder-secondary-text"
+                                required
+                            />
+                        </div>
+                        <!-- Email Field -->
+                        <div>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="Your Email" 
+                                class="w-full p-4 rounded-lg bg-primary-color border border-gray-700 focus:ring-accent-color focus:border-accent-color text-white placeholder-secondary-text"
+                                required
+                            />
+                        </div>
+                    </div>
+                    
+                    <!-- Message Field -->
+                    <div class="mb-6">
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            rows="6" 
+                            placeholder="Your Message" 
+                            class="w-full p-4 rounded-lg bg-primary-color border border-gray-700 focus:ring-accent-color focus:border-accent-color text-white placeholder-secondary-text"
+                            required
+                        ></textarea>
+                         <button type="button" id="analyze-message-btn" class="mt-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition duration-300">
+                             ✨ Analyze Message
+                         </button>
+                         <div id="message-analysis-response" class="gemini-response text-secondary-text mt-2 text-sm text-left"></div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full px-6 py-4 bg-accent-color text-primary-color font-bold rounded-lg shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.01] text-xl">
+                        Send Message
+                    </button>
+                </form>
+
+                <!-- Contact Info -->
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-4">
+                        <i data-lucide="mail" class="w-8 h-8 mx-auto mb-2 text-accent-color"></i>
+                        <h3 class="text-lg font-semibold mb-1">Email</h3>
+                        <p class="text-secondary-text">mojahidalamcse@gmail.com</p>
+                    </div>
+                    <div class="p-4">
+                        <i data-lucide="phone" class="w-8 h-8 mx-auto mb-2 text-accent-color"></i>
+                        <h3 class="text-lg font-semibold mb-1">Phone</h3>
+                        <p class="text-secondary-text">+880 193434....</p>
+                    </div>
+                    <div class="p-4">
+                        <i data-lucide="map-pin" class="w-8 h-8 mx-auto mb-2 text-accent-color"></i>
+                        <h3 class="text-lg font-semibold mb-1">Location</h3>
+                        <p class="text-secondary-text">Kurigram, Rangpur, Bangladesh</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-color/90 py-8 border-t border-gray-700 mt-10">
+        <div class="container mx-auto text-center text-secondary-text">
+            <p>&copy; 2025 Rashik. All rights reserved.</p>
+            <p class="mt-2 text-sm">Designed and developed with ❤️ by Rashik</p>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal">
+        <div class="modal-content text-center">
+            <h2 class="text-2xl font-bold text-accent-color mb-4">Processing...</h2>
+            <p class="text-white">Please wait while the AI generates the content.</p>
+            <div class="mt-6 flex justify-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent-color"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = ""; // API key is provided automatically by the canvas environment
+        const loadingModal = document.getElementById('loadingModal');
+
+        /**
+         * Generic Fetch wrapper for Gemini Text Generation API calls with exponential backoff.
+         * @param {string} model The model name (e.g., gemini-2.5-flash-preview-09-2025).
+         * @param {string} prompt The user query.
+         * @param {string} systemPrompt The instruction for the model's persona.
+         * @returns {Promise<string>} The generated text.
+         */
+        async function geminiFetch(model, prompt, systemPrompt, maxRetries = 5) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429 && i < maxRetries - 1) {
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue; // Retry request
+                    }
+
+                    if (!response.ok) {
+                        const errorBody = await response.text();
+                        throw new Error(`API call failed with status ${response.status}: ${errorBody}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        return text;
+                    } else {
+                        throw new Error("API response structure unexpected or missing text.");
+                    }
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        throw error;
+                    }
+                }
+            }
+            throw new Error("Failed to fetch from Gemini API after multiple retries.");
+        }
+
+        /**
+         * Fetches an image URL from the Imagen API based on a prompt.
+         * @param {string} prompt The image generation prompt.
+         * @returns {Promise<string>} A base64 image URL.
+         */
+        async function generateImage(prompt) {
+            const model = 'imagen-4.0-generate-001';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:predict?key=${apiKey}`;
+            
+            const payload = { 
+                instances: [{ prompt: prompt + ", futuristic, minimalist, neon blue accent, high detail, digital art" }], 
+                parameters: { "sampleCount": 1 } 
+            };
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                const errorBody = await response.text();
+                throw new Error(`Imagen API call failed: ${errorBody}`);
+            }
+
+            const result = await response.json();
+            const base64Data = result.predictions?.[0]?.bytesBase64Encoded;
+            
+            if (base64Data) {
+                return `data:image/png;base64,${base64Data}`;
+            } else {
+                throw new Error("Imagen API returned no image data.");
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // --- Navigation Logic ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        navLinks.forEach(l => l.classList.remove('text-accent-color'));
+                        this.classList.add('text-accent-color');
+                    }
+                });
+            });
+
+            // Intersection Observer to update active link on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-accent-color');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('text-accent-color');
+                            }
+                        });
+                    }
+                });
+            }, {
+                rootMargin: '-50% 0px -50% 0px', 
+                threshold: 0
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Feature 1: Project Brainstorming ---
+            const brainstormButtons = document.querySelectorAll('.brainstorm-btn');
+            
+            brainstormButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    const projectCard = button.closest('.project-card');
+                    const currentDescriptionElement = projectCard.querySelector('.project-description');
+                    const currentDescription = currentDescriptionElement.textContent;
+                    const geminiResponseDiv = projectCard.querySelector('.gemini-response');
+                    
+                    loadingModal.style.display = 'block';
+
+                    try {
+                        const systemPrompt = "You are a professional technical writer and portfolio expert. Generate a concise, 3-sentence description of the technical stack and business impact of the project described. Do not use conversational filler.";
+                        const userQuery = `Project brief: "${currentDescription}". Generate the professional description.`;
+                        
+                        const generatedText = await geminiFetch('gemini-2.5-flash-preview-09-2025', userQuery, systemPrompt);
+                        
+                        geminiResponseDiv.innerHTML = `<span class="text-accent-color font-semibold">Enhanced Description:</span> ${generatedText}`;
+                        currentDescriptionElement.style.display = 'none'; // Hide old description
+                    } catch (error) {
+                        console.error('Error brainstorming project description:', error);
+                        geminiResponseDiv.textContent = "Error generating description. Check console for details.";
+                    } finally {
+                        loadingModal.style.display = 'none';
+                    }
+                });
+            });
+
+            // --- Feature 2: Message Analysis ---
+            const analyzeMessageBtn = document.getElementById('analyze-message-btn');
+            const messageInput = document.getElementById('message');
+            const messageAnalysisResponse = document.getElementById('message-analysis-response');
+
+            analyzeMessageBtn.addEventListener('click', async () => {
+                const userMessage = messageInput.value;
+                if (!userMessage.trim()) {
+                    messageAnalysisResponse.textContent = "Please enter a message to analyze.";
+                    return;
+                }
+
+                loadingModal.style.display = 'block';
+
+                try {
+                    const systemPrompt = "You are a professional communication coach. Analyze the user's message for tone and professionalism. Provide a brief analysis, then offer a concise, one-paragraph, more professional rewrite if necessary. Label the sections clearly: 'Analysis:' and 'Rewrite:'";
+                    const userQuery = `Analyze this message: "${userMessage}"`;
+                    
+                    const generatedText = await geminiFetch('gemini-2.5-flash-preview-09-2025', userQuery, systemPrompt);
+                    
+                    messageAnalysisResponse.textContent = generatedText;
+                } catch (error) {
+                    console.error('Error analyzing message:', error);
+                    messageAnalysisResponse.textContent = "Error analyzing message. Check console for details.";
+                } finally {
+                    loadingModal.style.display = 'none';
+                }
+            });
+
+            // --- Feature 3: Project Image Generation ---
+            const projectImages = document.querySelectorAll('.project-image');
+
+            projectImages.forEach(img => {
+                img.addEventListener('click', async function() {
+                    const projectDescription = this.dataset.projectDescription; // Get description from data attribute
+                    
+                    loadingModal.style.display = 'block';
+
+                    try {
+                        const newImageURL = await generateImage(projectDescription);
+                        this.src = newImageURL; // Update the image source
+                    } catch (error) {
+                        console.error('Error generating image:', error);
+                        // Update image to an error placeholder
+                        this.src = "https://placehold.co/500x300/ff0000/ffffff?text=Image+Generation+Failed";
+                    } finally {
+                        loadingModal.style.display = 'none';
+                    }
+                });
+            });
+
+            // Form submission handler
+            const contactForm = document.querySelector('form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! I will get back to you soon.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
